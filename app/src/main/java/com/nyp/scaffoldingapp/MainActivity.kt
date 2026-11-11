@@ -12,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
+import androidx.activity.compose.BackHandler
+import kotlinx.coroutines.selects.select
 
 /**
  * The four bottom tabs. An enum keeps the list in one place — add a tab here
@@ -23,6 +25,7 @@ enum class Tab(val label: String, @DrawableRes val icon: Int) {
     PAGE3("Friends", R.drawable.ic_list),
     PAGE4("Shop", R.drawable.ic_star)
 }
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,6 +42,15 @@ class MainActivity : ComponentActivity() {
 fun AppScaffold() {
     // rememberSaveable, not remember: the selected tab must survive a rotation.
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
+    var previousTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
+
+    BackHandler(enabled = selectedTab != Tab.PAGE1) {
+        if (selectedTab != previousTab) {
+            selectedTab = previousTab
+        }
+
+        selectedTab = Tab.PAGE1
+    }
 
     Scaffold(
         bottomBar = {
@@ -46,7 +58,9 @@ fun AppScaffold() {
                 Tab.entries.forEach { tab ->
                     NavigationBarItem(
                         selected = selectedTab == tab,
-                        onClick = { selectedTab = tab },
+                        onClick = {
+                            previousTab = selectedTab
+                            selectedTab = tab },
                         icon = {
                             // Icon() tints the image with the theme colour,
                             // which is what gives you selected / unselected

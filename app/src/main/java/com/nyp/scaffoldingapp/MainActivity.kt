@@ -20,9 +20,9 @@ import kotlinx.coroutines.selects.select
  * and the navigation bar updates itself.
  */
 enum class Tab(val label: String, @DrawableRes val icon: Int) {
-    PAGE1("Calendar", R.drawable.ic_home),
-    PAGE2("Alarms", R.drawable.ic_email),
-    PAGE3("Friends", R.drawable.ic_list),
+    PAGE1("Calendar", R.drawable.ic_calendar),
+    PAGE2("Alarms", R.drawable.ic_clock),
+    PAGE3("Friends", R.drawable.ic_person),
     PAGE4("Shop", R.drawable.ic_star)
 }
 

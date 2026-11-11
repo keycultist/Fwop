@@ -23,7 +23,7 @@ enum class Tab(val label: String, @DrawableRes val icon: Int) {
     PAGE1("Calendar", R.drawable.ic_calendar),
     PAGE2("Alarms", R.drawable.ic_clock),
     PAGE3("Friends", R.drawable.ic_person),
-    PAGE4("Shop", R.drawable.ic_star)
+    PAGE4("Shop", R.drawable.ic_star);
 }
 
 

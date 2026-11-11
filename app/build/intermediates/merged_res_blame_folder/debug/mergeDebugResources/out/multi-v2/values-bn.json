@@ -4,7 +4,7 @@
             "outputFile": "com.nyp.scaffoldingapp-mergeDebugResources-45:/values-bn/values-bn.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\pleat\\.gradle\\caches\\9.5.0\\transforms\\12a2ef72207a6ba6a9440753615c1295\\transformed\\core-1.16.0\\res\\values-bn\\values-bn.xml",
+                    "source": "C:\\Users\\pleat\\.gradle\\caches\\9.6.0\\transforms\\a93edf71261a11924954939d5745b79b\\transformed\\core-1.16.0\\res\\values-bn\\values-bn.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
                         "startColumns": "4,4,4,4,4,4,4,4",
@@ -21,7 +21,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\pleat\\.gradle\\caches\\9.5.0\\transforms\\d246fd4a983e3997009cb56c7d184b3c\\transformed\\foundation\\res\\values-bn\\values-bn.xml",
+                    "source": "C:\\Users\\pleat\\.gradle\\caches\\9.6.0\\transforms\\62d05536e1c96fba7b39d97531103505\\transformed\\foundation\\res\\values-bn\\values-bn.xml",
                     "from": {
                         "startLines": "2,3,4",
                         "startColumns": "4,4,4",
@@ -38,7 +38,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\pleat\\.gradle\\caches\\9.5.0\\transforms\\cd14324a165d1692eaa26edf1bd96916\\transformed\\material\\res\\values-bn\\values-bn.xml",
+                    "source": "C:\\Users\\pleat\\.gradle\\caches\\9.6.0\\transforms\\49989100131716fe8b8bcbf86145f6fb\\transformed\\material\\res\\values-bn\\values-bn.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -55,7 +55,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\pleat\\.gradle\\caches\\9.5.0\\transforms\\20568ec5097e80430b06cc9a676059ca\\transformed\\ui\\res\\values-bn\\values-bn.xml",
+                    "source": "C:\\Users\\pleat\\.gradle\\caches\\9.6.0\\transforms\\042fdd55f0b2c031c98aaf7164f23db7\\transformed\\ui\\res\\values-bn\\values-bn.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -72,7 +72,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\pleat\\.gradle\\caches\\9.5.0\\transforms\\10a874c5ce6916c3d643b8461466e4e8\\transformed\\material3\\res\\values-bn\\values-bn.xml",
+                    "source": "C:\\Users\\pleat\\.gradle\\caches\\9.6.0\\transforms\\b53cf9e0c2d5e9ddba977bdf7f6ac111\\transformed\\material3\\res\\values-bn\\values-bn.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",

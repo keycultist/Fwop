@@ -1,6 +1,7 @@
 R_DEF: Internal format may change without notice
 local
 color black
+color ic_fwop_background
 color purple_200
 color purple_500
 color purple_700
@@ -10,12 +11,16 @@ color white
 drawable ic_calendar
 drawable ic_clock
 drawable ic_email
+drawable ic_fwop_monochrome
 drawable ic_home
 drawable ic_launcher_background
 drawable ic_launcher_foreground
 drawable ic_list
 drawable ic_person
 drawable ic_star
+mipmap ic_fwop
+mipmap ic_fwop_foreground
+mipmap ic_fwop_round
 mipmap ic_launcher
 mipmap ic_launcher_round
 string app_name

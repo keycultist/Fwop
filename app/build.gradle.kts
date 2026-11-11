@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.nyp.fwop"
+    namespace = "com.nyp.scaffoldingapp"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.nyp.fwop"
+        applicationId = "com.nyp.scaffoldingapp"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

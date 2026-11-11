@@ -29,7 +29,7 @@ private fun Placeholder(label: String, modifier: Modifier = Modifier) {
         Text(label, style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Replace this with your own content.",
+            "This page will house the #Calendar.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

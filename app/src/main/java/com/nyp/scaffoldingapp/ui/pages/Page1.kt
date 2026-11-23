@@ -1,104 +1,127 @@
 package com.nyp.scaffoldingapp.ui.pages
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.clickable
-import androidx.compose.runtime.*
+import androidx.core.content.ContextCompat
+import com.nyp.scaffoldingapp.reminders.ReminderScheduler
+import com.nyp.scaffoldingapp.ui.components.*
+import com.nyp.scaffoldingapp.ui.data.Task
+import com.nyp.scaffoldingapp.ui.data.TaskRepository
 import java.time.LocalDate
 
 @Composable
 fun Page1() {
     CalendarPage()
 }
+
 @Composable
 fun CalendarPage() {
-    val currentDate = java.time.LocalDate.now()
+    val context = LocalContext.current
+    val today = LocalDate.now()
+    var displayedMonth by remember { mutableStateOf(today.withDayOfMonth(1)) }
+    var selectedDate by remember { mutableStateOf(today) }
 
-    var displayedMonth by remember {
-        mutableStateOf(currentDate.withDayOfMonth(1))
+    var showDialog by remember { mutableStateOf(false) }
+    var editingTask by remember { mutableStateOf<Task?>(null) }
+
+    val permissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    fun ensureNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-
-        // Month navigation
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+    Box(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.fillMaxSize().padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "<",
-                modifier = Modifier.clickable {
-                    displayedMonth = displayedMonth.minusMonths(1)
-                }
+                "Points: ${TaskRepository.totalPoints}",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.align(Alignment.End)
             )
 
-            Text(
-                text = displayedMonth.month.name +
-                        " " + displayedMonth.year,
-                style = MaterialTheme.typography.titleLarge
+            CalendarHeader(
+                month = displayedMonth,
+                onPrev = { displayedMonth = displayedMonth.minusMonths(1) },
+                onNext = { displayedMonth = displayedMonth.plusMonths(1) }
+            )
+            Spacer(Modifier.height(12.dp))
+
+            CalendarGrid(
+                month = displayedMonth,
+                selectedDate = selectedDate,
+                datesWithTasks = TaskRepository.datesWithTasks(),
+                onDateClick = { selectedDate = it }
             )
 
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
             Text(
-                text = ">",
-                modifier = Modifier.clickable {
-                    displayedMonth = displayedMonth.plusMonths(1)
-                }
+                "Tasks on $selectedDate",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.align(Alignment.Start)
+            )
+
+            TaskList(
+                tasks = TaskRepository.tasksFor(selectedDate),
+                onToggle = { t ->
+                    TaskRepository.toggleDone(t.id)?.let { ReminderScheduler.schedule(context, it) }
+                },
+                onEdit = { editingTask = it; showDialog = true },
+                onDelete = { t ->
+                    ReminderScheduler.cancel(context, t.id)
+                    TaskRepository.delete(t.id)
+                },
+                modifier = Modifier.weight(1f)
             )
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        FloatingActionButton(
+            onClick = { editingTask = null; showDialog = true },
+            modifier = Modifier.align(Alignment.BottomEnd).padding(24.dp)
+        ) { Icon(Icons.Default.Add, contentDescription = "Add task") }
+    }
 
-        // Weekday headers
-        Row(modifier = Modifier.fillMaxWidth()) {
-            listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
-                .forEach { day ->
-                    Box(
-                        modifier = Modifier.weight(1f),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(day)
-                    }
+    if (showDialog) {
+        TaskDialog(
+            initial = editingTask,
+            onDismiss = { showDialog = false },
+            onConfirm = { title, desc, start, duration, reminder ->
+                val existing = editingTask
+                val saved = if (existing == null) {
+                    Task(
+                        title = title, description = desc, date = selectedDate,
+                        startTime = start, durationMinutes = duration,
+                        reminderMinutesBefore = reminder
+                    ).also { TaskRepository.add(it) }
+                } else {
+                    existing.copy(
+                        title = title, description = desc,
+                        startTime = start, durationMinutes = duration,
+                        reminderMinutesBefore = reminder
+                    ).also { TaskRepository.update(it) }
                 }
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Calendar days
-        val firstDay = displayedMonth.dayOfWeek.value % 7
-        val daysInMonth = displayedMonth.lengthOfMonth()
-
-        val totalCells = ((firstDay + daysInMonth + 6) / 7) * 7
-
-        Column {
-            for (week in 0 until totalCells / 7) {
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    for (day in 0..6) {
-                        val date = week * 7 + day - firstDay + 1
-
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .aspectRatio(1f),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            if (date in 1..daysInMonth) {
-                                Text(date.toString())
-                            }
-                        }
-                    }
-                }
+                if (reminder != null) ensureNotificationPermission()
+                ReminderScheduler.schedule(context, saved)
+                showDialog = false
             }
-        }
+        )
     }
 }

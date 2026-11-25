@@ -42,12 +42,12 @@
 25-->INJECTED
 26        android:fullBackupContent="@xml/backup_rules"
 26-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:11:9-54
-27        android:icon="@mipmap/ic_launcher"
-27-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:12:9-43
+27        android:icon="@mipmap/ic_fwop"
+27-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:12:9-39
 28        android:label="@string/app_name"
 28-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:13:9-41
-29        android:roundIcon="@mipmap/ic_launcher_round"
-29-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:14:9-54
+29        android:roundIcon="@mipmap/ic_fwop_round"
+29-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:14:9-50
 30        android:supportsRtl="true"
 30-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:15:9-35
 31        android:testOnly="true"

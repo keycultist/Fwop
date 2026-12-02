@@ -18,7 +18,7 @@ class FriendCalendarRepository {
     private val friendIds = listOf(1, 2, 3)
 
     suspend fun fetchFriendTasks(): List<Task> = coroutineScope {
-        // Both requests run at the same time
+        // runs both at same time
         val usersJson = async { get("$baseUrl/users?" + friendIds.joinToString("&") { "id=$it" }) }
         val todosJson = async { get("$baseUrl/todos?" + friendIds.joinToString("&") { "userId=$it" }) }
 
@@ -45,7 +45,7 @@ class FriendCalendarRepository {
                 Task(
                     id = "friend-$id",
                     title = todo.getString("title").replaceFirstChar { it.uppercase() },
-                    // The API has no dates, so we derive a schedule from the todo id
+                    // api doesnt have dates so i draw from todo thing
                     date = month.plusDays((id % 28).toLong()),
                     startTime = LocalTime.of(8 + id % 10, 0),
                     durationMinutes = listOf(30, 60, 90)[id % 3],
@@ -54,7 +54,7 @@ class FriendCalendarRepository {
             }
     }
 
-    /** Blocking GET, always run on the IO dispatcher so the main thread is never touched. */
+    // blocks get and runs on io constrictor
     private suspend fun get(url: String): String = withContext(Dispatchers.IO) {
         val conn = URL(url).openConnection() as HttpURLConnection
         try {

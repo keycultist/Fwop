@@ -15,7 +15,8 @@ data class Task(
     val reminderMinutesBefore: Int? = null,   // null = no reminder
     val isDone: Boolean = false,
     val completedAt: LocalDateTime? = null,
-    val pointsAwarded: Int = 0
+    val pointsAwarded: Int = 0,
+    val ownerName: String? = null
 ) {
     val start: LocalDateTime get() = date.atTime(startTime)
     val end: LocalDateTime get() = start.plusMinutes(durationMinutes.toLong())

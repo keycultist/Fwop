@@ -12,11 +12,11 @@
 9-->INJECTED
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:5:5-66
-11-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:5:22-64
+11-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:5:5-66
+11-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:5:22-64
 12    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-12-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:6:5-77
-12-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:6:22-74
+12-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:6:5-77
+12-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:6:22-74
 13
 14    <permission
 14-->[androidx.core:core:1.16.0] C:\Users\pleat\.gradle\caches\9.6.0\transforms\a93edf71261a11924954939d5745b79b\transformed\core-1.16.0\AndroidManifest.xml:22:5-24:47
@@ -30,59 +30,59 @@
 18-->[androidx.core:core:1.16.0] C:\Users\pleat\.gradle\caches\9.6.0\transforms\a93edf71261a11924954939d5745b79b\transformed\core-1.16.0\AndroidManifest.xml:26:22-94
 19
 20    <application
-20-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:8:5-33:19
+20-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:8:5-33:19
 21        android:allowBackup="true"
-21-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:9:9-35
+21-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:9:9-35
 22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 22-->[androidx.core:core:1.16.0] C:\Users\pleat\.gradle\caches\9.6.0\transforms\a93edf71261a11924954939d5745b79b\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
 23        android:dataExtractionRules="@xml/data_extraction_rules"
-23-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:10:9-65
+23-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:10:9-65
 24        android:debuggable="true"
 25        android:extractNativeLibs="false"
 25-->INJECTED
 26        android:fullBackupContent="@xml/backup_rules"
-26-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:11:9-54
+26-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:11:9-54
 27        android:icon="@mipmap/ic_fwop"
-27-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:12:9-39
+27-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:12:9-39
 28        android:label="@string/app_name"
-28-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:13:9-41
+28-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:13:9-41
 29        android:roundIcon="@mipmap/ic_fwop_round"
-29-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:14:9-50
+29-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:14:9-50
 30        android:supportsRtl="true"
-30-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:15:9-35
+30-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:15:9-35
 31        android:testOnly="true"
 32        android:theme="@style/Theme.Lesson02ui" >
-32-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:16:9-48
+32-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:16:9-48
 33        <activity
-33-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:17:9-28:20
+33-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:17:9-28:20
 34            android:name="com.nyp.scaffoldingapp.MainActivity"
-34-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:18:13-41
+34-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:18:13-41
 35            android:exported="true"
-35-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:19:13-36
+35-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:19:13-36
 36            android:label="@string/app_name"
-36-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:20:13-45
+36-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:20:13-45
 37            android:theme="@style/Theme.Lesson02ui"
-37-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:21:13-52
+37-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:21:13-52
 38            android:windowSoftInputMode="adjustResize" >
-38-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:22:13-55
+38-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:22:13-55
 39            <intent-filter>
-39-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:23:13-27:29
+39-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:23:13-27:29
 40                <action android:name="android.intent.action.MAIN" />
-40-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:24:17-69
-40-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:24:25-66
+40-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:24:17-69
+40-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:24:25-66
 41
 42                <category android:name="android.intent.category.LAUNCHER" />
-42-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:26:17-77
-42-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:26:27-74
+42-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:26:17-77
+42-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:26:27-74
 43            </intent-filter>
 44        </activity>
 45
 46        <receiver
-46-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:30:9-32:40
+46-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:30:9-32:40
 47            android:name="com.nyp.scaffoldingapp.reminders.ReminderReceiver"
-47-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:31:13-55
+47-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:31:13-55
 48            android:exported="false" />
-48-->C:\Users\pleat\StudioProjects\Fwop\app\src\main\AndroidManifest.xml:32:13-37
+48-->C:\Users\pleat\StudioProjects\Fwop2\app\src\main\AndroidManifest.xml:32:13-37
 49
 50        <activity
 50-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\pleat\.gradle\caches\9.6.0\transforms\8b4424e30c22b0c2d5466494a74b951a\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39

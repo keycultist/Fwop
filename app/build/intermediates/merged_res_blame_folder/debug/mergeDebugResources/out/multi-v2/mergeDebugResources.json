@@ -6624,7 +6624,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\pleat\\StudioProjects\\Fwop\\app\\src\\main\\res\\values\\ic_fwop_background.xml",
+                    "source": "C:\\Users\\pleat\\StudioProjects\\Fwop2\\app\\src\\main\\res\\values\\ic_fwop_background.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -6715,6 +6715,23 @@
                     }
                 },
                 {
+                    "source": "C:\\Users\\pleat\\StudioProjects\\Fwop2\\app\\src\\main\\res\\values\\colors.xml",
+                    "from": {
+                        "startLines": "7,2,3,4,5,6,8",
+                        "startColumns": "4,4,4,4,4,4,4",
+                        "startOffsets": "293,57,105,153,201,247,336",
+                        "endColumns": "41,46,46,46,44,44,41",
+                        "endOffsets": "330,99,147,195,241,287,373"
+                    },
+                    "to": {
+                        "startLines": "75,81,82,83,84,85,86",
+                        "startColumns": "4,4,4,4,4,4,4",
+                        "startOffsets": "2488,2846,2893,2940,2987,3032,3077",
+                        "endColumns": "41,46,46,46,44,44,41",
+                        "endOffsets": "2525,2888,2935,2982,3027,3072,3114"
+                    }
+                },
+                {
                     "source": "C:\\Users\\pleat\\.gradle\\caches\\9.6.0\\transforms\\f2e711799a3991f74f51b36ec849676e\\transformed\\ui-graphics\\res\\values\\values.xml",
                     "from": {
                         "startLines": "2",
@@ -6749,41 +6766,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\pleat\\StudioProjects\\Fwop\\app\\src\\main\\res\\values\\themes.xml",
-                    "from": {
-                        "startLines": "3",
-                        "startColumns": "4",
-                        "startOffsets": "59",
-                        "endColumns": "87",
-                        "endOffsets": "142"
-                    },
-                    "to": {
-                        "startLines": "334",
-                        "startColumns": "4",
-                        "startOffsets": "18816",
-                        "endColumns": "86",
-                        "endOffsets": "18898"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\pleat\\StudioProjects\\Fwop\\app\\src\\main\\res\\values\\colors.xml",
-                    "from": {
-                        "startLines": "7,2,3,4,5,6,8",
-                        "startColumns": "4,4,4,4,4,4,4",
-                        "startOffsets": "293,57,105,153,201,247,336",
-                        "endColumns": "41,46,46,46,44,44,41",
-                        "endOffsets": "330,99,147,195,241,287,373"
-                    },
-                    "to": {
-                        "startLines": "75,81,82,83,84,85,86",
-                        "startColumns": "4,4,4,4,4,4,4",
-                        "startOffsets": "2488,2846,2893,2940,2987,3032,3077",
-                        "endColumns": "41,46,46,46,44,44,41",
-                        "endOffsets": "2525,2888,2935,2982,3027,3072,3114"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\pleat\\StudioProjects\\Fwop\\app\\src\\main\\res\\values\\strings.xml",
+                    "source": "C:\\Users\\pleat\\StudioProjects\\Fwop2\\app\\src\\main\\res\\values\\strings.xml",
                     "from": {
                         "startLines": "1",
                         "startColumns": "4",
@@ -6797,6 +6780,23 @@
                         "startOffsets": "9821",
                         "endColumns": "41",
                         "endOffsets": "9858"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\pleat\\StudioProjects\\Fwop2\\app\\src\\main\\res\\values\\themes.xml",
+                    "from": {
+                        "startLines": "3",
+                        "startColumns": "4",
+                        "startOffsets": "59",
+                        "endColumns": "87",
+                        "endOffsets": "142"
+                    },
+                    "to": {
+                        "startLines": "334",
+                        "startColumns": "4",
+                        "startOffsets": "18816",
+                        "endColumns": "86",
+                        "endOffsets": "18898"
                     }
                 },
                 {

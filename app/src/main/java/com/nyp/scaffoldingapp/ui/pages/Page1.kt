@@ -15,10 +15,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.reminders.ReminderScheduler
 import com.nyp.scaffoldingapp.ui.components.*
 import com.nyp.scaffoldingapp.ui.data.Task
 import com.nyp.scaffoldingapp.ui.data.TaskRepository
+import com.nyp.scaffoldingapp.ui.viewmodels.CalendarSyncViewModel
+import com.nyp.scaffoldingapp.ui.viewmodels.SyncState
 import java.time.LocalDate
 
 @Composable
@@ -32,6 +35,10 @@ fun CalendarPage() {
     val today = LocalDate.now()
     var displayedMonth by remember { mutableStateOf(today.withDayOfMonth(1)) }
     var selectedDate by remember { mutableStateOf(today) }
+
+    val syncViewModel: CalendarSyncViewModel = viewModel()
+    val syncState by syncViewModel.state.collectAsState()
+    val friendTasks = (syncState as? SyncState.Success)?.friendTasks.orEmpty()
 
     var showDialog by remember { mutableStateOf(false) }
     var editingTask by remember { mutableStateOf<Task?>(null) }
@@ -58,6 +65,8 @@ fun CalendarPage() {
                 modifier = Modifier.align(Alignment.End)
             )
 
+            SyncStatusBar(state = syncState, onSync = { syncViewModel.sync() })
+
             CalendarHeader(
                 month = displayedMonth,
                 onPrev = { displayedMonth = displayedMonth.minusMonths(1) },
@@ -68,7 +77,7 @@ fun CalendarPage() {
             CalendarGrid(
                 month = displayedMonth,
                 selectedDate = selectedDate,
-                datesWithTasks = TaskRepository.datesWithTasks(),
+                datesWithTasks = TaskRepository.datesWithTasks() + friendTasks.map { it.date },
                 onDateClick = { selectedDate = it }
             )
 
@@ -80,7 +89,8 @@ fun CalendarPage() {
             )
 
             TaskList(
-                tasks = TaskRepository.tasksFor(selectedDate),
+                tasks = (TaskRepository.tasksFor(selectedDate) +
+                        friendTasks.filter { it.date == selectedDate }).sortedBy { it.startTime },
                 onToggle = { t ->
                     TaskRepository.toggleDone(t.id)?.let { ReminderScheduler.schedule(context, it) }
                 },

@@ -17,7 +17,7 @@ object ReminderScheduler {
     const val EXTRA_TITLE = "title"
     const val EXTRA_BODY = "body"
 
-    /** Cancels any existing alarm, then sets a new one if the task needs it. */
+// cancels existing alarms to be safe if the thing needs to
     fun schedule(context: Context, task: Task) {
         cancel(context, task.id)
         val at = task.reminderAt ?: return

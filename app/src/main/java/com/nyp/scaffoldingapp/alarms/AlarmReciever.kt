@@ -1,50 +1,64 @@
 
 package com.nyp.scaffoldingapp.alarms
 
-import android.Manifest
 import android.app.*
 import android.content.*
-import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import androidx.core.content.ContextCompat
+import com.nyp.scaffoldingapp.ui.pages.AlarmRingingActivity
+import android.media.RingtoneManager
 
 class AlarmReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        android.util.Log.d(
+            "AlarmReceiver",
+            "ALARM RECEIVER TRIGGERED!"
+
+        )
+
 
         val alarmId = intent.getStringExtra("alarmId") ?: return
-
-        if (intent.action == "DISMISS_ALARM") {
-            NotificationManagerCompat.from(context)
-                .cancel(alarmId.hashCode())
-            return
-        }
 
         val alarm = AlarmRepository.getAlarms(context)
             .find { it.id == alarmId } ?: return
 
-        // Schedule the next occurrence if it repeats.
+
         if (alarm.repeatDays.isNotEmpty()) {
             AlarmScheduler.schedule(context, alarm)
         }
 
-        val channelId = "alarm_channel"
+        val channelId = "alarm_ringing_channel_v2"
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+
             val channel = NotificationChannel(
                 channelId,
-                "Alarms",
+                "Ringing Alarms",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "Scheduled alarms"
+                description = "Full-screen alarm notifications"
+
+                val alarmSound = RingtoneManager.getDefaultUri(
+                    RingtoneManager.TYPE_ALARM
+                )
+
                 setSound(
-                    android.provider.Settings.System.DEFAULT_ALARM_ALERT_URI,
+                    alarmSound,
                     android.media.AudioAttributes.Builder()
                         .setUsage(android.media.AudioAttributes.USAGE_ALARM)
+                        .setContentType(
+                            android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION
+                        )
                         .build()
                 )
+
+                enableVibration(true)
+                vibrationPattern = longArrayOf(0, 500, 300, 500, 300, 500)
+
+                lockscreenVisibility =
+                    android.app.Notification.VISIBILITY_PUBLIC
             }
 
             val manager = context.getSystemService(
@@ -54,41 +68,56 @@ class AlarmReceiver : BroadcastReceiver() {
             manager.createNotificationChannel(channel)
         }
 
-        val dismissIntent = Intent(context, AlarmReceiver::class.java).apply {
-            action = "DISMISS_ALARM"
-            putExtra("alarmId", alarmId)
+        val activityIntent = Intent(
+            context,
+            AlarmRingingActivity::class.java
+        ).apply {
+            putExtra("alarmId", alarm.id)
+            putExtra("alarmName", alarm.name)
+            putExtra("alarmDescription", alarm.description)
+
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
 
-        val dismissPendingIntent = PendingIntent.getBroadcast(
+        val fullScreenPendingIntent = PendingIntent.getActivity(
             context,
-            alarmId.hashCode() + 1,
-            dismissIntent,
+            alarm.id.hashCode(),
+            activityIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or
                     PendingIntent.FLAG_IMMUTABLE
         )
 
-        val notification = NotificationCompat.Builder(context, channelId)
+        val notification = NotificationCompat.Builder(
+            context,
+            channelId
+        )
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(alarm.name)
-            .setContentText(alarm.description.ifBlank { "Time to wake up!" })
-            .setPriority(NotificationCompat.PRIORITY_MAX)
-            .setCategory(NotificationCompat.CATEGORY_ALARM)
-            .setAutoCancel(true)
-            .addAction(
-                android.R.drawable.ic_menu_close_clear_cancel,
-                "Dismiss",
-                dismissPendingIntent
+            .setContentText(
+                alarm.description.ifBlank { "Your alarm is ringing!" }
             )
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setFullScreenIntent(fullScreenPendingIntent, true)
+            .setContentIntent(fullScreenPendingIntent)
+            .setOngoing(true)
+            .setAutoCancel(false)
             .build()
 
-        if (Build.VERSION.SDK_INT < 33 ||
-            ContextCompat.checkSelfPermission(
+        if (
+            android.os.Build.VERSION.SDK_INT < 33 ||
+            androidx.core.content.ContextCompat.checkSelfPermission(
                 context,
-                Manifest.permission.POST_NOTIFICATIONS
-            ) == PackageManager.PERMISSION_GRANTED
+                android.Manifest.permission.POST_NOTIFICATIONS
+            ) == android.content.pm.PackageManager.PERMISSION_GRANTED
         ) {
-            NotificationManagerCompat.from(context)
-                .notify(alarmId.hashCode(), notification)
+            NotificationManagerCompat.from(context).notify(
+                alarm.id.hashCode(),
+                notification
+            )
         }
     }
 }

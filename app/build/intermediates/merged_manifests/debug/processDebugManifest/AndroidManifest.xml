@@ -13,6 +13,9 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 
     <permission
         android:name="com.nyp.scaffoldingapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
@@ -53,7 +56,22 @@
             android:name="com.nyp.scaffoldingapp.alarms.AlarmReceiver"
             android:enabled="true"
             android:exported="false" />
+        <receiver
+            android:name="com.nyp.scaffoldingapp.alarms.AlarmBootReceiver"
+            android:enabled="true"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
+        <activity
+            android:name="com.nyp.scaffoldingapp.ui.pages.AlarmRingingActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true" />
         <activity
             android:name="androidx.compose.ui.tooling.PreviewActivity"
             android:exported="true" />

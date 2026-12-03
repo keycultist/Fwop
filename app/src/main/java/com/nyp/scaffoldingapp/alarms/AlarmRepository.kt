@@ -15,26 +15,32 @@ object AlarmRepository {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun getAlarms(context: Context): List<Alarm> {
-        val json = prefs(context).getString(ALARMS, "[]")
-        val array = JSONArray(json)
+        val array = JSONArray(
+            prefs(context).getString(ALARMS, "[]")
+        )
 
         return (0 until array.length()).map { i ->
             val obj = array.getJSONObject(i)
 
-            val days = obj.getJSONArray("days")
+            val days = obj.optJSONArray("days") ?: JSONArray()
+
             val repeatDays = (0 until days.length())
-                .map { days.getInt(it) }.toSet()
+                .map { days.getInt(it) }
+                .toSet()
 
             Alarm(
                 id = obj.getString("id"),
                 name = obj.getString("name"),
-                description = obj.optString("description"),
+                description = obj.optString("description", ""),
                 hour = obj.getInt("hour"),
                 minute = obj.getInt("minute"),
                 repeatDays = repeatDays,
-                enabled = obj.getBoolean("enabled"),
-                groupId = if (obj.isNull("groupId")) null
-                else obj.getString("groupId")
+                enabled = obj.optBoolean("enabled", true),
+                groupId = if (obj.isNull("groupId")) {
+                    null
+                } else {
+                    obj.optString("groupId").takeIf { it.isNotBlank() }
+                }
             )
         }
     }
@@ -43,7 +49,7 @@ object AlarmRepository {
         val array = JSONArray()
 
         alarms.forEach { alarm ->
-            val obj = JSONObject().apply {
+            array.put(JSONObject().apply {
                 put("id", alarm.id)
                 put("name", alarm.name)
                 put("description", alarm.description)
@@ -52,8 +58,7 @@ object AlarmRepository {
                 put("days", JSONArray(alarm.repeatDays.toList()))
                 put("enabled", alarm.enabled)
                 put("groupId", alarm.groupId)
-            }
-            array.put(obj)
+            })
         }
 
         prefs(context).edit()
@@ -62,18 +67,28 @@ object AlarmRepository {
     }
 
     fun getGroups(context: Context): List<AlarmGroup> {
-        val json = prefs(context).getString(GROUPS, "[]")
-        val array = JSONArray(json)
+        val array = JSONArray(
+            prefs(context).getString(GROUPS, "[]")
+        )
 
         return (0 until array.length()).map { i ->
             val obj = array.getJSONObject(i)
 
+            val dates = obj.optJSONArray("disabledDates")
+                ?: JSONArray()
+
             AlarmGroup(
                 id = obj.getString("id"),
                 name = obj.getString("name"),
-                enabled = obj.getBoolean("enabled"),
-                pausedUntil = if (obj.isNull("pausedUntil")) null
-                else obj.getLong("pausedUntil")
+                enabled = obj.optBoolean("enabled", true),
+                pausedUntil = if (obj.isNull("pausedUntil")) {
+                    null
+                } else {
+                    obj.optLong("pausedUntil")
+                },
+                disabledDates = (0 until dates.length())
+                    .map { dates.getString(it) }
+                    .toSet()
             )
         }
     }
@@ -82,13 +97,13 @@ object AlarmRepository {
         val array = JSONArray()
 
         groups.forEach { group ->
-            val obj = JSONObject().apply {
+            array.put(JSONObject().apply {
                 put("id", group.id)
                 put("name", group.name)
                 put("enabled", group.enabled)
                 put("pausedUntil", group.pausedUntil)
-            }
-            array.put(obj)
+                put("disabledDates", JSONArray(group.disabledDates.toList()))
+            })
         }
 
         prefs(context).edit()

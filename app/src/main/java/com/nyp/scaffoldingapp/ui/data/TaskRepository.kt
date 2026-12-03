@@ -24,7 +24,7 @@ object TaskRepository {
 
     fun delete(id: String) { _tasks.removeAll { it.id == id } }
 
-    /** Returns the updated task so the caller can reschedule/cancel its reminder. */
+    // returns updated task before caller can fight back or whatever
     fun toggleDone(id: String): Task? {
         val i = _tasks.indexOfFirst { it.id == id }
         if (i < 0) return null

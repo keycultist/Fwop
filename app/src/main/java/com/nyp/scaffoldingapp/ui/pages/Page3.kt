@@ -17,8 +17,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.ui.components.FriendRow
 import com.nyp.scaffoldingapp.ui.data.Friend
+import com.nyp.scaffoldingapp.ui.data.TaskRepository
 import com.nyp.scaffoldingapp.ui.viewmodels.FriendsUiState
 import com.nyp.scaffoldingapp.ui.viewmodels.FriendsViewModel
+
 
 @Composable
 fun Page3(modifier: Modifier = Modifier, vm: FriendsViewModel = viewModel()) {
@@ -59,7 +61,17 @@ fun Page3(modifier: Modifier = Modifier, vm: FriendsViewModel = viewModel()) {
 
         when (val current = state) {
             is FriendsUiState.Loading -> FriendsSkeleton()
-            is FriendsUiState.Ready -> FriendList(vm.addedFriends + current.friends)
+            is FriendsUiState.Ready -> {
+                val you = Friend(
+                    id = 0,
+                    name = "You",
+                    email = "",
+                    city = "Earned from your tasks",
+                    points = TaskRepository.totalPoints
+                )
+                val everyone = listOf(you) + vm.addedFriends + current.friends
+                FriendList(everyone.sortedByDescending { it.points })
+            }
             is FriendsUiState.Failed -> FriendsError(current.message, onRetry = { vm.load() })
         }
     }
@@ -95,7 +107,7 @@ fun AddFriendForm(
             label = { Text("Name") },
             singleLine = true,
             isError = nameError != null,
-            supportingText = { nameError?.let { Text(it) } },
+            supportingText = { nameError?.let { Text(it) } },   // message sits under the field
             modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
@@ -170,9 +182,9 @@ private fun FriendsError(message: String, onRetry: () -> Unit) {
 @Composable
 fun AddFriendFormPreview() {
     AddFriendForm(
-        name = "Tp",
+        name = "Nathan",
         onNameChange = {},
-        email = "Tp@gmail",
+        email = "nathan@gmail",
         onEmailChange = {},
         onAdd = {}
     )

@@ -10,8 +10,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nyp.scaffoldingapp.ui.data.Friend
 
-// One reusable row. It accepts a Modifier so the caller can add padding,
-// clicks or animation without changing this function.
 @Composable
 fun FriendRow(friend: Friend, modifier: Modifier = Modifier) {
     Row(
@@ -21,17 +19,21 @@ fun FriendRow(friend: Friend, modifier: Modifier = Modifier) {
         Column(Modifier.weight(1f)) {
             Text(friend.name, style = MaterialTheme.typography.titleMedium)
             Text(
-                friend.email,
+                friend.city,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        Text(friend.city, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            "${friend.points} pts",
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary
+        )
     }
 }
 
 @Preview(showBackground = true)
 @Composable
 fun FriendRowPreview() {
-    FriendRow(Friend(id = 1, name = "Leanne Graham", email = "Sincere@april.biz", city = "Gwenborough"))
+    FriendRow(Friend(id = 1, name = "Bob", email = "bob@mail.com", city = "Tampines", points = 340))
 }

@@ -1,0 +1,10 @@
+[
+  { "id": 1, "name": "Bob", "email": "bob@mail.com", "city": "Tampines", "points": 340 },
+  { "id": 2, "name": "Eric", "email": "eric@mail.com", "city": "Jurong East", "points": 285 },
+  { "id": 3, "name": "Sarah", "email": "sarah@mail.com", "city": "Woodlands", "points": 410 },
+  { "id": 4, "name": "Tom", "email": "tom@mail.com", "city": "Bishan", "points": 150 },
+  { "id": 5, "name": "Emma", "email": "emma@mail.com", "city": "Punggol", "points": 220 },
+  { "id": 6, "name": "Jack", "email": "jack@mail.com", "city": "Clementi", "points": 95 },
+  { "id": 7, "name": "Lily", "email": "lily@mail.com", "city": "Bedok", "points": 305 },
+  { "id": 8, "name": "Sam", "email": "sam@mail.com", "city": "Serangoon", "points": 60 }
+]

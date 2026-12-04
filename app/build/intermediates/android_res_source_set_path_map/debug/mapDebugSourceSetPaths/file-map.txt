@@ -1,8 +1,8 @@
-com.nyp.scaffoldingapp-pngs-0 C:\Users\Gwend\StudioProjects\Fwop\app\build\generated\res\pngs\debug
-com.nyp.scaffoldingapp-updated_navigation_xml-1 C:\Users\Gwend\StudioProjects\Fwop\app\build\generated\updated_navigation_xml\debug
-com.nyp.scaffoldingapp-packageDebugResources-2 C:\Users\Gwend\StudioProjects\Fwop\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.nyp.scaffoldingapp-packageDebugResources-3 C:\Users\Gwend\StudioProjects\Fwop\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.nyp.scaffoldingapp-debug-4 C:\Users\Gwend\StudioProjects\Fwop\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.nyp.scaffoldingapp-debug-5 C:\Users\Gwend\StudioProjects\Fwop\app\src\debug\res
-com.nyp.scaffoldingapp-main-6 C:\Users\Gwend\StudioProjects\Fwop\app\src\main\res
-gradleHome-0 C:\Users\Gwend\.gradle
+com.nyp.scaffoldingapp-pngs-0 C:\Users\pleat\StudioProjects\newFwop\app\build\generated\res\pngs\debug
+com.nyp.scaffoldingapp-updated_navigation_xml-1 C:\Users\pleat\StudioProjects\newFwop\app\build\generated\updated_navigation_xml\debug
+com.nyp.scaffoldingapp-packageDebugResources-2 C:\Users\pleat\StudioProjects\newFwop\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.nyp.scaffoldingapp-packageDebugResources-3 C:\Users\pleat\StudioProjects\newFwop\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.nyp.scaffoldingapp-debug-4 C:\Users\pleat\StudioProjects\newFwop\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.nyp.scaffoldingapp-debug-5 C:\Users\pleat\StudioProjects\newFwop\app\src\debug\res
+com.nyp.scaffoldingapp-main-6 C:\Users\pleat\StudioProjects\newFwop\app\src\main\res
+gradleHome-0 C:\Users\pleat\.gradle
